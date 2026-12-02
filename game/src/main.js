@@ -299,13 +299,17 @@ function draw() {
     return;
   }
 
-  drawDiveShade(ctx, player.diving);
-  cores.draw(ctx, game.time);
-  embers.draw(ctx, game.time);
-  bullets.draw(ctx);
-  // No skiff on the game-over screen: it blew up; the field is wreckage.
-  if (game.state !== 'gameover') player.draw(ctx, game.time);
-  particles.draw(ctx);
+  // Game over: no entities at all behind the modal — the field is
+  // cleared (embers, cores, bolts, rings) and only the dimmed lagoon
+  // backdrop shows, so the score copy reads cleanly on its own.
+  if (game.state !== 'gameover') {
+    drawDiveShade(ctx, player.diving);
+    cores.draw(ctx, game.time);
+    embers.draw(ctx, game.time);
+    bullets.draw(ctx);
+    player.draw(ctx, game.time);
+    particles.draw(ctx);
+  }
 
   if (game.state === 'playing') {
     const { ember: nearest, dist: nearestDist } = embers.nearestTo(player.x, player.y);
@@ -437,7 +441,8 @@ function stageDemo() {
     game.time = 214;
     game.deathReason = 'RAMMED BY A HUNTER EMBER — wave 9';
     player.lives = 0;
-    // Wreckage behind the panel: drifting embers + fading rings.
+    // The run's wreckage is staged in state but cleared from the draw
+    // behind the modal: only the dimmed lagoon shows through.
     embers.spawnWave(9, false);
     for (const e of embers.list.slice(0, 4)) {
       particles.ring(e.x, e.y, 'rgba(255, 90, 60, 0.5)', 80);

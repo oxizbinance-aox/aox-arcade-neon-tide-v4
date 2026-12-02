@@ -25,7 +25,7 @@ and 1.6x embers dropping from the sky.
 ## Depth
 
 - Three ember kinds: **drifters** (sine drift + a tide-pull toward the skiff),
-  **hunters** (magenta, chase with a trail, badge above the sprite),
+  **hunters** (magenta, chase with a trail and a pulsing aura ring),
   **darters** (telegraphed charge line, then a 520 px/s charge).
 - Five upgrade paths in three tiers: Fan Lantern, Aegis Lantern, Tide Magnet,
   Swift Keel, Long Fuse. Three cards are offered on every wave clear.
@@ -56,7 +56,7 @@ and 1.6x embers dropping from the sky.
 | `game/src/waves.js` | Wave director, storm rule, forecast |
 | `game/src/upgrades.js` | Upgrade pool, tiers, card icons |
 | `game/src/background.js` | Moon, clouds, reef, fish, seaweed, rain |
-| `game/src/hud.js` | Score, lives, wave, surge, risk badge, danger |
+| `game/src/hud.js` | Score, lives, wave, surge, risk ring, danger |
 | `game/src/screens.js` | Title, upgrade choice, game-over screens |
 | `game/src/collision.js` | Circle collision, one test |
 | `game/src/storage.js` | Best score in localStorage |
@@ -68,8 +68,8 @@ Real renders of the game's own code (`?demo=` stages a deterministic scene
 with a seeded RNG; nothing is drawn by hand for a shot):
 
 1. `1-cover.jpg` — title screen: game name, the one rule, best score.
-2. `2-storm.jpg` — wave 10 Ember Storm mid-fight: 57 embers left, hunters,
-   darter telegraphs, bullet fan, risk badge, combo x9.
+2. `2-storm.jpg` — wave 10 Ember Storm mid-fight: 57 embers left, hunters
+   with aura rings, darter telegraphs, bullet fan, gold score popups.
 3. `3-upgrade.jpg` — wave 4 cleared, bonus +2000, three upgrade cards.
 4. `4-gameover.jpg` — final score 048620, run stats, death reason.
 
@@ -104,8 +104,8 @@ with a seeded RNG; nothing is drawn by hand for a shot):
 16. One hit wipes the combo to zero.
 17. Drifters drift on a sine and are pulled slowly toward the skiff.
 18. Hunters chase the skiff and leave a fading trail.
-19. The HUNTER badge is drawn in a second pass, above the sprite, never
-    covered by another sprite.
+19. Hunters wear a pulsing magenta aura ring and leave a fading trail —
+    no text tag above any enemy.
 20. Darters telegraph with a flashing dashed line before charging.
 21. Every 5th wave is a storm: rain streaks, lightning flashes, 1.6x embers.
 22. Ember rain drops six extra drifters from the top on storm waves.
@@ -118,7 +118,8 @@ with a seeded RNG; nothing is drawn by hand for a shot):
 29. The straggler surge triples the tide-pull at three or fewer embers.
 30. The danger vignette pulses only when an ember is within 150 px.
 31. A threat arrow points at the nearest ember between 170 and 420 px away.
-32. The risk badge appears only inside risk range and names the multiplier.
+32. A gold ring pulses around the skiff only inside risk range; no text
+    badge floats over the playfield.
 33. Wave-clear bonus is 500 points per wave number.
 34. Floating score popups show every gain, gold when the risk bonus pays.
 35. Explosion rings and sparks fire on every ember kill.
@@ -128,7 +129,9 @@ with a seeded RNG; nothing is drawn by hand for a shot):
 39. The best score persists in localStorage and shows on the title screen.
 40. The title screen is a live scene: embers and cores drift behind the panel.
 41. The upgrade screen dims the field to 0.86 so no HUD text shows through.
-42. The game-over screen hides the skiff: the field is wreckage.
+42. The game-over screen hides the skiff and clears the field behind a
+    0.88 dim, so the score modal reads cleanly with nothing bleeding
+    through.
 43. Menu clicks use a press edge, so holding fire never picks a card.
 44. Mute (M) toggles all synthesised sound.
 45. The source is split into 18 one-job files with descriptive names.

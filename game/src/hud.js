@@ -1,8 +1,10 @@
 // The HUD: score top-centre, lives top-left, wave top-right, surge meter
-// under the score, forecast strip under the wave, and the live risk
-// badge that only appears when the skiff is close enough to an ember
+// under the score, forecast strip under the wave, and the visual risk
+// ring that only appears when the skiff is close enough to an ember
 // for the bonus to pay. Plus the danger vignette and the nearest-threat
 // arrow — the two things that make near-death readable in a screenshot.
+// No floating text callouts over the playfield: no COMBO line, no storm
+// banner, no RISK badge — the fixed HUD carries the facts.
 
 import { padScore } from './utils.js';
 import { PALETTE, VIEW, SURGE, CORE } from './config.js';
@@ -52,14 +54,6 @@ export function drawHud(ctx, s) {
     640, 118,
   );
 
-  // Combo, under the meter when it matters (hidden on the upgrade
-  // screen, where the choice title lives in the same band).
-  if (combo >= 2 && !s.hideCombo) {
-    ctx.fillStyle = PALETTE.gold;
-    ctx.font = 'bold 22px system-ui, sans-serif';
-    ctx.fillText(`COMBO x${combo} — MULTIPLIER x${1 + Math.floor(combo / 5)}`, 640, 148);
-  }
-
   // Lives, top left, as skiff icons.
   ctx.textAlign = 'left';
   ctx.fillStyle = PALETTE.dim;
@@ -82,30 +76,27 @@ export function drawHud(ctx, s) {
   ctx.font = '600 14px system-ui, sans-serif';
   ctx.fillText(forecastLabel(wave), 1252, 108);
   ctx.fillText(`EMBERS LEFT ${s.embersLeft}`, 1252, 130);
-
-  // Storm banner, tucked under the HUD, never over the playfield centre
-  // and never on the combo line (combo sits at y=148, this at y=196).
-  if (storm) {
-    ctx.textAlign = 'center';
-    ctx.fillStyle = PALETTE.darter;
-    ctx.font = 'bold 24px system-ui, sans-serif';
-    ctx.fillText('⚡ EMBER STORM — HOLD ON ⚡', 640, 196);
-  }
+  // No storm banner text: the storm reads from the amber wave number,
+  // the rain, and the lightning — nothing floats over the playfield.
 }
 
 export function drawRiskBadge(ctx, player, nearestDist) {
-  // Only when the skiff is inside risk range of an ember: the badge IS
-  // the risk/reward rule, drawn where the player can see it.
+  // Only when the skiff is inside risk range of an ember: a gold ring
+  // pulses around the skiff instead of a text badge — the rule itself
+  // stays on the title screen, the ring says "grab a core now".
   if (nearestDist > CORE.riskRadius + 40 || nearestDist === Infinity) return;
-  const mult = player.diving ? CORE.riskMultiplier * 2 : CORE.riskMultiplier;
-  ctx.textAlign = 'center';
-  ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 20px system-ui, sans-serif';
-  ctx.fillText(
-    `RISK x${mult} — GRAB A CORE NOW${player.diving ? ' · DIVE x2' : ''}`,
-    player.x,
-    player.y - 52,
-  );
+  const t = performance.now() / 1000;
+  const pulse = 0.55 + 0.3 * Math.sin(t * 6);
+  ctx.strokeStyle = `rgba(255, 210, 63, ${pulse})`;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(player.x, player.y, 46, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = `rgba(255, 210, 63, ${pulse * 0.5})`;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(player.x, player.y, 56, 0, Math.PI * 2);
+  ctx.stroke();
 }
 
 export function drawDanger(ctx, nearestDist, time) {
@@ -160,8 +151,6 @@ export function drawDiveShade(ctx, diving) {
   grad.addColorStop(1, 'rgba(5, 3, 15, 0.45)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 380, VIEW.width, 340);
-  ctx.textAlign = 'center';
-  ctx.fillStyle = PALETTE.gold;
-  ctx.font = 'bold 20px system-ui, sans-serif';
-  ctx.fillText('UNDERTOW — SCORE x2 · EMBERS FASTER', 640, 700);
+  // No text line here: the dive reads from the darkened lower screen,
+  // the bubbles, and the doubled score popups.
 }

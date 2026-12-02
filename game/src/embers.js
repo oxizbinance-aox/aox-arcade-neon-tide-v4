@@ -2,7 +2,7 @@
 // Three kinds, each readable at a glance:
 //   drifter — orange sun-disc, slow sine drift, the bulk of every wave.
 //   hunter  — magenta star-disc, chases the skiff, leaves a trail, and
-//             carries its HUNTER badge ABOVE it, never on top of it.
+//             wears a pulsing magenta aura ring — the visual tag, no text.
 //   darter  — amber diamond, pauses, flashes a telegraph line, then
 //             charges in a straight line. The telegraph is the warning.
 
@@ -190,6 +190,15 @@ export function createEmbers(rngSeed) {
             ctx.arc(t.x, t.y, 5 + (i / e.trail.length) * 9, 0, Math.PI * 2);
             ctx.fill();
           }
+          // Pulsing magenta aura ring: the visual tag that replaces the
+          // old HUNTER text badge — readable at a glance, no text over
+          // the sprite or the playfield.
+          const pulse = 0.45 + 0.25 * Math.sin(time * 5 + e.phase);
+          ctx.strokeStyle = `rgba(255, 46, 136, ${pulse})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(e.x, e.y, e.radius + 16, 0, Math.PI * 2);
+          ctx.stroke();
         }
         ctx.save();
         ctx.translate(e.x, e.y);
@@ -242,16 +251,6 @@ export function createEmbers(rngSeed) {
         ctx.arc(0, 0, e.kind === 'hunter' ? 10 : 9, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
-      }
-
-      // Badges in a second pass, so a later sprite can never cover one.
-      for (const e of list) {
-        if (e.kind !== 'hunter') continue;
-        ctx.fillStyle = PALETTE.hunter;
-        ctx.font = 'bold 17px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('HUNTER', e.x, e.y - e.radius - 22);
       }
     },
   };

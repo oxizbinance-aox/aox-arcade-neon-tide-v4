@@ -163,7 +163,9 @@ export function drawUpgradeChoice(ctx, wave, bonus, offered, tiers, upgrades) {
 }
 
 export function drawGameOver(ctx, stats) {
-  ctx.fillStyle = 'rgba(5, 6, 20, 0.66)';
+  // Dim hard (0.88, like the upgrade screen's 0.86): the field entities
+  // are cleared behind the modal, so nothing bleeds through the copy.
+  ctx.fillStyle = 'rgba(5, 6, 20, 0.88)';
   ctx.fillRect(0, 0, VIEW.width, VIEW.height);
 
   ctx.textAlign = 'center';
