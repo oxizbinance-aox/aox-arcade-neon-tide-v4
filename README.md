@@ -1,5 +1,9 @@
 # Neon Tide: Undertow
 
+[![make.fun](https://make.fun/badge/best-arcade-game-20261201-2000.svg)](https://make.fun/c/best-arcade-game-20261201-2000)
+[![rank](https://make.fun/badge/best-arcade-game-20261201-2000/oxizbinance-aox/aox-arcade-neon-tide-v4/rank.svg)](https://make.fun/c/best-arcade-game-20261201-2000)
+[![reward](https://make.fun/badge/best-arcade-game-20261201-2000/oxizbinance-aox/aox-arcade-neon-tide-v4/reward.svg)](https://make.fun/c/best-arcade-game-20261201-2000)
+
 An original arcade game for make.fun's best-arcade-game-20261201-2000.
 You ride a lantern skiff across a midnight lagoon. Blast the ember
 hazards, grab the tide-cores, and never touch an ember.
